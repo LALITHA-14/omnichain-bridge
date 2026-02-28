@@ -1,0 +1,26 @@
+{
+  "name": "omnichain-bridge",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+
+  "scripts": {
+    "compile": "hardhat compile",
+    "nodeA": "hardhat node --port 8545 --chain-id 1111",
+    "nodeB": "hardhat node --port 9545 --chain-id 2222",
+    "deployA": "hardhat ignition deploy ignition/modules/Bridge.ts --network chainA",
+    "deployB": "hardhat ignition deploy ignition/modules/Bridge.ts --network chainB"
+  },
+
+  "devDependencies": {
+    "hardhat": "3.1.10",
+    "@nomicfoundation/hardhat-ethers": "4.0.5",
+    "@nomicfoundation/hardhat-ignition": "3.0.8",
+    "ethers": "6.16.0",
+    "typescript": "5.8.2",
+    "tsx": "4.21.0",
+    "@types/node": "22.19.13",
+    "chai": "6.2.2",
+    "mocha": "11.7.5"
+  }
+}
