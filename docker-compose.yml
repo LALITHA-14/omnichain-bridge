@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+
+  chain-a:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: sh -c "npm install && npx hardhat node --hostname 0.0.0.0 --port 8545"
+    ports:
+      - "8545:8545"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8545"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  chain-b:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: sh -c "npm install && npx hardhat node --hostname 0.0.0.0 --port 9545"
+    ports:
+      - "9545:9545"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9545"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  relayer:
+    build: ./relayer
+    restart: on-failure
+    env_file:
+      - .env
+    volumes:
+      - ./relayer/data:/usr/src/app/data
+    depends_on:
+      chain-a:
+        condition: service_healthy
+      chain-b:
+        condition: service_healthy

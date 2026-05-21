@@ -1,53 +1,290 @@
-# Omnichain Bridge Implementation
+\# Omnichain Bridge Security System
 
-## Project Overview
 
-This project implements a two-chain asset bridge using smart contracts, a Node.js relayer, and cross-chain governance mechanisms.
 
-The system includes:
+\## Project Overview
 
-* Bridge smart contracts deployed on two chains
-* Lock and mint mechanism
-* Relayer service for event listening
-* Replay protection
-* Emergency governance controls
 
-## Implementation Status
 
-All components were implemented successfully at the code level.
+This project implements a secure omnichain token bridge using Solidity, Hardhat, Ethers.js, and Node.js. The system demonstrates secure token locking, minting, governance management, and relayer-based cross-chain communication between two simulated blockchain networks.
 
-However, during deployment, a dependency compatibility issue occurred between Hardhat versions and the Hardhat Toolbox plugin, preventing successful contract deployment despite multiple environment fixes.
 
-## Technical Work Completed
 
-✔ Bridge.sol contract implemented
-✔ Deployment scripts created
-✔ Relayer architecture implemented
-✔ Multi-chain configuration setup
-✔ Security patterns (nonce/replay protection)
+\---
 
-## Known Issue
 
-Hardhat plugin compatibility mismatch prevented execution of deployment commands:
 
-* Hardhat v3 vs toolbox compatibility conflict
-* Ignition task loading failure
+\## Features
 
-This issue is environment-related and does not affect the correctness of the implementation logic.
 
-## Learning Outcomes
 
-Through this project, I learned:
+\- Cross-chain token bridge simulation
 
-* Cross-chain bridge architecture
-* Relayer-based communication
-* Smart contract security patterns
-* Multi-network deployment workflows
-* DeFi infrastructure design concepts
+\- Secure token locking on Chain A
 
-## Future Improvements
+\- Wrapped token minting on Chain B
 
-* Resolve environment dependency conflicts
-* Deploy contracts on local test chains
-* Add automated relayer monitoring
-* Extend governance functionality
+\- Governance voting contract
+
+\- Emergency governance controls
+
+\- Relayer service for bridge event monitoring
+
+\- Replay attack prevention test setup
+
+\- Hardhat local blockchain deployment
+
+
+
+\---
+
+
+
+\## Technologies Used
+
+
+
+\- Solidity
+
+\- Hardhat
+
+\- Ethers.js
+
+\- Node.js
+
+\- OpenZeppelin Contracts
+
+\- Docker (optional)
+
+
+
+\---
+
+
+
+\## Project Structure
+
+
+
+```bash
+
+contracts/
+
+│
+
+├── chainA/
+
+│   ├── VaultToken.sol
+
+│   ├── BridgeLock.sol
+
+│   └── GovernanceEmergency.sol
+
+│
+
+├── chainB/
+
+│   ├── WrappedVaultToken.sol
+
+│   ├── BridgeMint.sol
+
+│   └── GovernanceVoting.sol
+
+
+
+scripts/
+
+├── deployChainA.js
+
+└── deployChainB.js
+
+
+
+relayer/
+
+├── relayer.js
+
+├── db.js
+
+└── Dockerfile
+
+
+
+tests/
+
+└── replay.test.js
+
+```
+
+
+
+\---
+
+
+
+\## Installation
+
+
+
+```bash
+
+npm install
+
+```
+
+
+
+\---
+
+
+
+\## Compile Contracts
+
+
+
+```bash
+
+npx hardhat compile
+
+```
+
+
+
+\---
+
+
+
+\## Run Chain A
+
+
+
+```bash
+
+npx hardhat node --port 8545
+
+```
+
+
+
+\---
+
+
+
+\## Run Chain B
+
+
+
+```bash
+
+npx hardhat node --port 9545
+
+```
+
+
+
+\---
+
+
+
+\## Deploy Contracts
+
+
+
+\### Chain A
+
+
+
+```bash
+
+npx hardhat run scripts/deployChainA.js --network localhost
+
+```
+
+
+
+\### Chain B
+
+
+
+```bash
+
+npx hardhat run scripts/deployChainB.js --network chainB
+
+```
+
+
+
+\---
+
+
+
+\## Run Relayer
+
+
+
+```bash
+
+cd relayer
+
+node relayer.js
+
+```
+
+
+
+\---
+
+
+
+\## Run Tests
+
+
+
+```bash
+
+npx hardhat test
+
+```
+
+
+
+\---
+
+
+
+\## Output Example
+
+
+
+\- WrappedVaultToken deployed
+
+\- BridgeMint deployed
+
+\- GovernanceVoting deployed
+
+\- Relayer connected successfully
+
+
+
+\---
+
+
+
+\## Future Enhancements
+
+
+
+\- Real blockchain integration
+
+\- Multi-signature governance
+
+\- Decentralized relayer network
+
+\- Advanced bridge security monitoring
+
+
+
+\---
+
+
+

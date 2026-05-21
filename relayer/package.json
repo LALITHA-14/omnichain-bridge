@@ -1,0 +1,17 @@
+{
+  "name": "relayer",
+  "version": "1.0.0",
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "ethers": "^6.16.0",
+    "fs-extra": "^11.3.5"
+  },
+  "main": "relayer.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
